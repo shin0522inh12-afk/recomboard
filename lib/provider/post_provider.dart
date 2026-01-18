@@ -63,4 +63,19 @@ class PostProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
+  
+  /// 投稿を削除する
+  /// 
+  /// [index] 削除する投稿のインデックス
+  Future<void> deletePost(int index) async {
+    final post = posts[index];
+    // DBから削除
+    await FirebaseFirestore.instance
+      .collection('posts')
+      .doc(post.id)
+      .delete();
+    // ローカルのリストから削除
+    posts.removeAt(index);
+    notifyListeners();
+  }
 }
