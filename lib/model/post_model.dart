@@ -2,13 +2,13 @@
 
 class Post {
   /// 識別ID
-  int id;
+  final String id;
 
   /// タイトル
-  String title;
+  final String title;
 
   /// 内容
-  String content;
+  final String content;
 
   /// コンストラクタ
   Post({
