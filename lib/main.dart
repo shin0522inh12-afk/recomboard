@@ -52,17 +52,24 @@ class _MyHomePageState extends State<MyHomePage> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
+        actions: [
+          TextButton(
+            onPressed: () {
+              // 新規ページ作成画面に遷移
+              Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+                return NewPageWidget(); 
+              }));
+            },
+            child: const Text(
+              'Add Post', 
+              style: TextStyle(
+                color: Colors.white
+              ),
+            )
+          ),
+        ],
       ),
       body: HomePage(),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // 新規ページ作成画面に遷移
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) {
-            return NewPageWidget(); 
-          }));
-        },
-        child: const Icon(Icons.add),
-      ),
     );
   }
 }

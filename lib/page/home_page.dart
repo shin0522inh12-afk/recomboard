@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/provider/post_provider.dart';
 import 'package:flutter_application_1/widget/deatiled_page_widget.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_application_1/widget/new_page_widget.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -46,10 +47,20 @@ class _HomePageState extends State<HomePage> {
                 })
               );
             },
-            // 投稿削除する場合の処理
-            trailing: IconButton(
-              onPressed: () => _deletePost(context, index),
-              icon: const Icon(Icons.delete) 
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // 投稿編集する場合の処理
+                IconButton(
+                  onPressed: () => _editPost(context, index),
+                  icon: const Icon(Icons.edit),
+                ),
+                // 投稿削除する場合の処理
+                IconButton(
+                  onPressed: () => _deletePost(context, index),
+                  icon: const Icon(Icons.delete) 
+                ),
+              ],
             ),
           );
         },
@@ -60,5 +71,17 @@ class _HomePageState extends State<HomePage> {
 
 /// 投稿を削除する
 void _deletePost(BuildContext context, int index) {
+  log('Deleting post at index: $index');
   context.read<PostProvider>().deletePost(index);
+  log('Post at index $index deleted');
+}
+
+/// 投稿を編集する
+void _editPost(BuildContext context, int index) {
+  log('Editing post at index: $index');
+  final post = context.read<PostProvider>().posts[index];
+  // 編集画面に遷移
+  Navigator.of(context).push(MaterialPageRoute(builder: (context) {
+    return NewPageWidget(post: post);
+  }));
 }

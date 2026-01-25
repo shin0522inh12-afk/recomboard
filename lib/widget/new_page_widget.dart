@@ -3,9 +3,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/provider/post_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_application_1/model/post_model.dart';
 
 class NewPageWidget extends StatefulWidget {
-  const NewPageWidget({super.key});
+  /// 投稿編集用のPostモデル
+  final Post? post;
+  const NewPageWidget({super.key, this.post});
 
   @override
   State<StatefulWidget> createState() => _NewPageWidget();
@@ -17,6 +20,17 @@ class _NewPageWidget extends State<NewPageWidget> {
 
   /// 内容を入力
   final TextEditingController contentController = TextEditingController();
+
+  /// 画面作成時の処理
+  @override
+  void initState() {
+    super.initState();
+    // 編集用のPostモデルが渡された場合、タイトルと内容を設定
+    if (widget.post != null) {
+      titleController.text = widget.post!.title;
+      contentController.text = widget.post!.content;
+    }
+  }
 
   @override
   /// 画面削除時の処理
@@ -31,7 +45,9 @@ class _NewPageWidget extends State<NewPageWidget> {
     
     return Scaffold(
       appBar: AppBar(
-        title: Text("New Post"),
+        title: widget.post == null
+          ? Text("New Post")
+          : Text("Edit Post")
       ),
       body: Padding(
         padding: EdgeInsets.all(16),
@@ -59,6 +75,16 @@ class _NewPageWidget extends State<NewPageWidget> {
             ),
             ElevatedButton(
               onPressed: () {
+                if (widget.post != null) {
+                  // 編集
+                  context.read<PostProvider>().editPost(
+                    widget.post!.id,
+                    titleController.text,
+                    contentController.text,
+                  );
+                  Navigator.pop(context);
+                  return;
+                }
                 // 投稿
                 context.read<PostProvider>().addPost(
                   titleController.text,

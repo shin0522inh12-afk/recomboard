@@ -78,4 +78,26 @@ class PostProvider extends ChangeNotifier {
     posts.removeAt(index);
     notifyListeners();
   }
+
+  /// 投稿を編集する
+  ///
+  /// [id] 編集する投稿のID
+  /// [title] 新しいタイトル
+  /// [content] 新しい内容
+  Future<void> editPost(String id, String title, String content) async {
+    // DBを更新
+    await FirebaseFirestore.instance
+      .collection('posts')
+      .doc(id)
+      .update({
+        'title': title,
+        'content': content,
+      });
+    // ローカルのリストを更新
+    final index = posts.indexWhere((post) => post.id == id);
+    if (index != -1) {
+      posts[index] = Post(id: id, title: title, content: content);
+      notifyListeners();
+    }
+  }
 }
