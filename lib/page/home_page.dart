@@ -81,6 +81,7 @@ void _editPost(BuildContext context, int index) {
   log('Editing post at index: $index');
   final post = context.read<PostProvider>().posts[index];
   // 編集画面に遷移
+  log('Navigating to edit page for post id: ${post.id}');
   Navigator.of(context).push(MaterialPageRoute(builder: (context) {
     return NewPageWidget(post: post);
   }));

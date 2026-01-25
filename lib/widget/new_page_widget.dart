@@ -1,6 +1,7 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/const/app_const.dart';
 import 'package:flutter_application_1/provider/post_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_application_1/model/post_model.dart';
@@ -61,17 +62,18 @@ class _NewPageWidget extends State<NewPageWidget> {
               ),
             ),
             SizedBox(
-              height: 16,
+              height: AppConst.postTitleBoxHeight,
             ),
             // 内容を入力
             TextField(
               controller: contentController,
+              maxLines: AppConst.postContentMinLines,
               decoration: InputDecoration(
                 labelText: "content"
               ),
             ),
             SizedBox(
-              height: 32
+              height: AppConst.postContentBoxHeight, 
             ),
             ElevatedButton(
               onPressed: () {

@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/const/app_const.dart';
 import 'package:flutter_application_1/model/post_model.dart';
 
 class PostProvider extends ChangeNotifier {
@@ -15,7 +16,7 @@ class PostProvider extends ChangeNotifier {
   Future<void> addPost(String title, String content) async {
     // DBに保存
     final docRef = await FirebaseFirestore.instance
-      .collection('posts')
+      .collection(AppConst.postCollection)
       .add({
         'title': title,
         'content': content,
@@ -38,7 +39,7 @@ class PostProvider extends ChangeNotifier {
     try {
       // DBから投稿一覧を取得
       final snapshot = await FirebaseFirestore.instance
-        .collection('posts')
+        .collection(AppConst.postCollection)
         .orderBy('createdAt', descending: true)
         .get();
       // ドキュメントが存在しない場合は空のリストを設定
@@ -71,7 +72,7 @@ class PostProvider extends ChangeNotifier {
     final post = posts[index];
     // DBから削除
     await FirebaseFirestore.instance
-      .collection('posts')
+      .collection(AppConst.postCollection)
       .doc(post.id)
       .delete();
     // ローカルのリストから削除
@@ -87,7 +88,7 @@ class PostProvider extends ChangeNotifier {
   Future<void> editPost(String id, String title, String content) async {
     // DBを更新
     await FirebaseFirestore.instance
-      .collection('posts')
+      .collection(AppConst.postCollection)
       .doc(id)
       .update({
         'title': title,
